@@ -13,6 +13,27 @@
 			<img src="images/lamp-head-mobile.svg" class="hide-for-large">
 		</div>
 		<div class="deco-bot"><img src="images/lamp-head-bot-white.svg"></div>
+		<?php
+		$imgList = [
+			"images/lamp-1.jpg",
+			"images/lamp-2.jpg",
+			"images/lamp-3.jpg",
+		];
+		if (count($imgList) === 2) {
+			$imgList = array_merge($imgList, $imgList);
+		}
+		if ($imgList):
+		?>
+			<div class="head-swiper swiper" aria-hidden="true">
+				<div class="swiper-wrapper">
+					<?php foreach ($imgList as $image): ?>
+						<div class="swiper-slide">
+							<img src="<?= htmlspecialchars($image, ENT_QUOTES, 'UTF-8') ?>" alt="" draggable="false">
+						</div>
+					<?php endforeach; ?>
+				</div>
+			</div>
+		<?php endif; ?>
 	</div>
 
 	<div class="lampWrap">
@@ -103,5 +124,24 @@
 	<?php include 'footer.php'; ?>
 </body>
 
-<?php include 'script.php'; ?>
+<?php include 'script.php'; ?>
+
+<script>
+	if (typeof Swiper === 'function') {
+		const headSwiper = document.querySelector('.lamp-head-area .head-swiper');
+		if (headSwiper) {
+			new Swiper(headSwiper, {
+				slidesPerView: 1,
+				loop: true,
+				simulateTouch: true,
+				grabCursor: true,
+				direction: 'horizontal',
+				autoplay: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : {
+					delay: 4000,
+					disableOnInteraction: false,
+				},
+			});
+		}
+	}
+</script>
 </html>
